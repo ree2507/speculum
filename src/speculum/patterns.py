@@ -58,9 +58,10 @@ _SECRETS = [
     ("ssh_dsa_private_key", r"-----BEGIN DSA PRIVATE KEY-----", "HIGH"),
     ("ssh_ec_private_key", r"-----BEGIN EC PRIVATE KEY-----", "HIGH"),
     ("pgp_private_block", r"-----BEGIN PGP PRIVATE KEY BLOCK-----", "HIGH"),
+    # Stricter than SecretFinder: its ey... pattern matches JS identifiers like _keydownEvents.next.
     (
         "json_web_token",
-        r"ey[A-Za-z0-9-_=]+\.[A-Za-z0-9-_=]+\.?[A-Za-z0-9-_.+/=]*",
+        r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]*",
         "MEDIUM",
     ),
     ("slack_token", r'"api_token":"(xox[a-zA-Z]-[a-zA-Z0-9-]+)"', "HIGH"),
