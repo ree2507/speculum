@@ -8,6 +8,10 @@ class SpeculumError(Exception):
     pass
 
 
+# JSON-LD and other data blocks are not JavaScript.
+_JS_TYPES = {"text/javascript", "application/javascript", "module"}
+
+
 @dataclass(slots=True)
 class Discovery:
     inline: list[tuple[str, str]]
@@ -24,6 +28,8 @@ class _ScriptParser(HTMLParser):
         self.skipped: list[str] = []
         self._in_script = False
         self._src: str | None = None
+        self._type: str | None = None
+        self._skip = False
         self._data: list[str] = []
         self._seen: set[str] = set()
 
@@ -32,11 +38,15 @@ class _ScriptParser(HTMLParser):
             return
         self._in_script = True
         self._src = None
+        self._type = None
         self._data = []
         for name, value in attrs:
             if name.lower() == "src" and value:
                 self._src = value
-                break
+            elif name.lower() == "type" and value:
+                self._type = value
+        script_type = (self._type or "").split(";")[0].strip().lower()
+        self._skip = bool(script_type) and script_type not in _JS_TYPES
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self.handle_starttag(tag, attrs)
@@ -46,19 +56,22 @@ class _ScriptParser(HTMLParser):
         if tag.lower() != "script" or not self._in_script:
             return
         self._in_script = False
-        if self._src:
-            url = urljoin(self.base_url, self._src)
-            self._add_script(url)
-        else:
-            text = "".join(self._data).strip()
-            if text:
-                label = f"{self.base_url}#inline-{len(self.inline) + 1}"
-                self.inline.append((label, text))
+        if not self._skip:
+            if self._src:
+                url = urljoin(self.base_url, self._src)
+                self._add_script(url)
+            else:
+                text = "".join(self._data).strip()
+                if text:
+                    label = f"{self.base_url}#inline-{len(self.inline) + 1}"
+                    self.inline.append((label, text))
         self._src = None
+        self._type = None
+        self._skip = False
         self._data = []
 
     def handle_data(self, data: str) -> None:
-        if self._in_script and not self._src:
+        if self._in_script and not self._src and not self._skip:
             self._data.append(data)
 
     def _add_script(self, url: str) -> None:
