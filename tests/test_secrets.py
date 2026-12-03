@@ -34,3 +34,29 @@ def test_possible_creds_low():
         item.name == "possible_creds"
         for item in scan_content(content, "app.js", show_all=True)
     )
+
+
+def test_jwt_ignores_js_identifiers():
+    content = (
+        "this._cleanupKeydown=this._renderer.listen;\n"
+        "this._keyManager.tabOut.subscribe(() => {});\n"
+    )
+    assert not any(
+        item.name == "json_web_token" for item in scan_content(content, "app.js")
+    )
+
+
+def test_jwt_detection():
+    tokens = [
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
+        "eyJzdWIiOiIxMjM0NTY3ODkwIn0."
+        "dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
+        "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiIxMjM0In0.",
+    ]
+    for token in tokens:
+        findings = [
+            item
+            for item in scan_content(f'const token = "{token}";\n', "app.js")
+            if item.name == "json_web_token"
+        ]
+        assert [item.value for item in findings] == [token]
