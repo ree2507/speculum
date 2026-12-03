@@ -44,6 +44,11 @@ def render_terminal(result: ScanResult) -> str:
             lines.append(item.source)
             current = item.source
         host = f" [{item.host}]" if item.host else ""
+        if item.type == "endpoint":
+            lines.append(
+                f"  {item.severity:<6} {item.name}{host} line {item.line}  {_short(item.value)}"
+            )
+            continue
         lines.append(f"  {item.severity:<6} {item.name}{host} line {item.line}")
         lines.append(f"         {_short(item.value)}")
         if item.context and item.context != item.value:
