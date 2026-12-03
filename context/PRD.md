@@ -1,6 +1,6 @@
 # PRD: speculum
 
-- Status: keputusan v1 disetujui; implementasi v1 berjalan (scanner, CLI, tes, CI).
+- Status: keputusan v1 disetujui; implementasi v1 selesai, CI hijau di Python 3.12 dan 3.14.
 - Tanggal: 2026-12-04
 - Referensi: [SecretFinder](https://github.com/m4ll0k/SecretFinder), [LinkFinder](https://github.com/GerbenJavado/LinkFinder), `context/documentation.md`.
 
@@ -121,7 +121,6 @@ speculum/
 
 ## 9. Open items
 
-- CI GitHub matrix 3.12 dan 3.14 perlu diverifikasi setelah push.
 - Kalibrasi ambang entropy dan tier regex menunggu fixture nyata.
 - Addon mitmproxy dan source map menunggu v1.1.
 
