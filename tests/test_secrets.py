@@ -60,3 +60,24 @@ def test_jwt_detection():
             if item.name == "json_web_token"
         ]
         assert [item.value for item in findings] == [token]
+
+
+def test_authorization_api_requires_assignment():
+    content = '"assets/ApiKeys-DDaUIDNx.js",'
+    assert not any(
+        item.name == "authorization_api" for item in scan_content(content, "app.js")
+    )
+
+
+def test_authorization_api_variants():
+    content = (
+        'api_key: "abc12345"\n'
+        'apiKey = "def67890"\n'
+        "api key: ghi09876\n"
+    )
+    values = [
+        item.value
+        for item in scan_content(content, "app.js")
+        if item.name == "authorization_api"
+    ]
+    assert len(values) == 3

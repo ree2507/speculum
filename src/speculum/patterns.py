@@ -35,7 +35,7 @@ _SECRETS = [
     ("facebook_access_token", r"EAACEdEose0cBA[0-9A-Za-z]+", "HIGH"),
     ("authorization_basic", r"basic [a-zA-Z0-9=:_+/-]{5,100}", "HIGH"),
     ("authorization_bearer", r"bearer [a-zA-Z0-9_\-.:=+/]{5,100}", "HIGH"),
-    ("authorization_api", r"api[key|_key|\s+]+[a-zA-Z0-9_-]{5,100}", "MEDIUM"),
+    ("authorization_api", r"api[key|_key|\s+]+[=:]\s*[\"']?[a-zA-Z0-9_-]{5,100}", "MEDIUM"),
     ("mailgun_api_key", r"key-[0-9a-zA-Z]{32}", "HIGH"),
     ("twilio_api_key", r"SK[0-9a-fA-F]{32}", "HIGH"),
     ("twilio_account_sid", r"AC[a-zA-Z0-9_-]{32}", "LOW"),
