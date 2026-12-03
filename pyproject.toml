@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "speculum"
+version = "0.1.0"
+description = "Passive JavaScript secret and endpoint scanner."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"
+dependencies = [
+    "httpx>=0.27",
+    "jsbeautifier>=1.15",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+speculum = "speculum.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/speculum"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

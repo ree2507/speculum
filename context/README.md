@@ -9,6 +9,6 @@ Dokumen acuan proyek speculum, sebuah CLI pasif untuk memindai secret dan endpoi
 | `workflow.md` | Alur branch, tes, commit, dan gate sebelum merge |
 | `AGENTS.md` | Aturan kerja untuk agen dan kontributor otomatis |
 
-Status: keputusan v1 disetujui 4 Desember 2026; implementasi belum dimulai. Repo GitHub `ree2507/speculum` private.
+Status: implementasi v1 berjalan; scanner, CLI, tes, dan workflow CI sudah ada. Repo GitHub `ree2507/speculum` private.
 
 Referensi pola: SecretFinder (GPL-3.0) dan LinkFinder (MIT). speculum memakai GPL-3.0.
